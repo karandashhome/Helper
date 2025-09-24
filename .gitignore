@@ -1,0 +1,11 @@
+# Python
+tools/repo-assistant/.venv/
+__pycache__/
+*.pyc
+# Project
+vector_store/
+logs/
+.env
+.DS_Store
+makeContext/**
+.idea/
