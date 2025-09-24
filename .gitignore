@@ -7,5 +7,5 @@ vector_store/
 logs/
 .env
 .DS_Store
-makeContext/**
+makeContext/
 .idea/
