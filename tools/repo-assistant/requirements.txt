@@ -1,0 +1,11 @@
+faiss-cpu==1.7.4
+pyyaml==6.0.2
+rich==13.9.2
+requests==2.32.3
+tiktoken==0.7.0
+modelcontextprotocol==0.1.0
+# Зафиксируем urllib3, чтобы ускорить резолвер и избежать глубокого бэктрекинга
+urllib3==2.2.1
+# Хрома 0.4.24 совместима с используемым API Client/Settings
+chromadb==0.4.24
+numpy==1.26.4

@@ -1,0 +1,47 @@
+# rag_config.yaml
+# Пути и маски — подправь под свой проект «Ди»
+index:
+  repo_root: "/Users/dianasef/Documents/WorkHelper" # путь до корня проекта
+  include_exts: [py, ts, tsx, js, jsx, go, rs, java, kt, cs, cpp, c, h, sql, md, markdown, yml, yaml, json]
+  include_globs:
+    - "src/**"
+    - "app/**"
+    - "packages/**"
+    - "docs/**"
+    - "context/**"
+  exclude_globs:
+    - ".git/**"
+    - "**/node_modules/**"
+    - "**/dist/**"
+    - "**/build/**"
+    - "**/__pycache__/**"
+    - "**/.venv/**"
+    - "**/.env"
+    - "**/.env.*"
+    - "**/*.pem"
+    - "**/*.key"
+    - "**/*.crt"
+    - "**/*.p12"
+    - "**/id_*"
+    - "**/.ssh/**"
+    - "**/.aws/**"
+    - "**/.kube/**"
+    - "**/*.min.*"
+    - "**/*.lock"
+  max_file_mb: 2 # крупные файлы сильнее дробим
+  hash_meta: "vector_store/meta.json"
+storage:
+  persist_directory: "tools/repo-assistant/vector_store"
+chunking:
+  target_chars: 1200
+  min_chars: 600
+  max_chars: 2000
+  overlap_chars: 150
+retrieval:
+  top_k: 8
+models:
+  embed: "nomic-embed-text:latest"
+  chat: "llama3.1:latest"
+  num_ctx: 8192
+  temperature: 0.2
+  num_predict: 2048

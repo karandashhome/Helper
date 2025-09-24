@@ -8,4 +8,6 @@ logs/
 .env
 .DS_Store
 makeContext/
+context/tests
 .idea/
+tools.zip

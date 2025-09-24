@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+export RAG_CONFIG="${HERE}/rag_config.yaml"
+
+cmd=${1:-help}
+shift || true
+
+case "$cmd" in 
+index)
+    source "${HERE}/.venv/bin/activate" && python "${HERE}/build_index.py" ;;
+  ask)
+    source "${HERE}/.venv/bin/activate" && Q="$*" python "${HERE}/ask.py" ;;
+  make-tests)
+    mkdir -p "${HERE}/../../context/tests" && \
+    source "${HERE}/.venv/bin/activate" && python "${HERE}/make_context.py" ;;
+  mkcontext)
+    mkdir -p "${HERE}/../..//context" && \
+    { [ -f "${HERE}/../../context/project_profile.md" ] || echo "# Project Profile\n" > "${HERE}/../../context/project_profile.md"; } && \
+    { [ -f "${HERE}/../../context/glossary.md" ] || echo "# Glossary\n" > "${HERE}/../../context/glossary.md"; } && \
+    { [ -f "${HERE}/../../context/runbook.md" ] || echo "# Runbook\n" > "${HERE}/../../context/runbook.md"; } && \
+    echo "Created/ensured context/ templates." ;;
+  help|*)
+      echo "Usage: scripts/rag index | scripts/rag ask \"вопрос\" | scripts/rag mkcontext | scripts/rag make-tests" ;;
+ esac

@@ -1,0 +1,6 @@
+- q: "Где создаётся HTTP‑клиент?"
+  expect_paths: ["src/http/client.py", "packages/core/http.ts"]
+- q: "Как добавить новый эндпоинт /health?"
+  expect_paths: ["src/api/routes.py", "src/api/health.py"]
+ - q: "Где описан профиль проекта?"
+   expect_paths: ["context/project_profile.md", "docs/project_profile.md"]
